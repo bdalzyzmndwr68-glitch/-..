@@ -1,45 +1,464 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ELITE HUB</title>
+<title>ELITE HUB | Gaming Community</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090d16;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #20283a}
-.logo{font-size:25px;font-weight:900;color:#ff963c}
-a{color:white;text-decoration:none}
-button{border:0;border-radius:9px;padding:12px 20px;background:#ff963c;color:#111;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:90px 20px}
-.hero h1{font-size:55px;margin:10px}
-.hero p{color:#aab3c5;font-size:17px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;padding:20px 7% 70px}
-.game{background:#141c2b;border:1px solid #26334a;border-radius:15px;padding:25px}
-.game h2{color:#ffad65}
-.game p{color:#aab3c5;min-height:45px}
-footer{text-align:center;padding:25px;color:#8993a5}
+:root {
+  --bg:#090d16;
+  --panel:#121a29;
+  --panel2:#182338;
+  --orange:#ff963c;
+  --blue:#398bff;
+  --text:#f5f7ff;
+  --muted:#9ba8bd;
+  --border:#26334a;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+a { text-decoration:none;color:inherit; }
+
+header {
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#0c1220;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  color:var(--orange);
+  letter-spacing:2px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+nav a {
+  color:var(--muted);
+  font-size:14px;
+  transition:.2s;
+}
+
+nav a:hover { color:white; }
+
+button {
+  border:0;
+  border-radius:9px;
+  padding:13px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover { transform:translateY(-2px); }
+
+.primary {
+  background:var(--orange);
+  color:#111;
+}
+
+.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+}
+
+.hero {
+  min-height:440px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:70px 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#263c5c 0%,transparent 65%);
+}
+
+.eyebrow {
+  color:var(--orange);
+  font-size:13px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(42px,8vw,76px);
+  margin:20px 0;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.hero h1 span { color:var(--orange); }
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  max-width:600px;
+  margin-bottom:25px;
+}
+
+.actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+section.content {
+  padding:65px 7%;
+}
+
+.section-title {
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+.games {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.game {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:25px;
+  transition:.25s;
+}
+
+.game:hover {
+  transform:translateY(-5px);
+  border-color:var(--orange);
+}
+
+.game-icon {
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:var(--panel2);
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+.game h3 {
+  font-size:19px;
+  margin-bottom:10px;
+}
+
+.game p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  min-height:45px;
+  margin-bottom:18px;
+}
+
+.game a {
+  color:var(--orange);
+  font-size:13px;
+  font-weight:bold;
+}
+
+.status {
+  display:inline-block;
+  font-size:11px;
+  padding:7px 10px;
+  border-radius:20px;
+  background:#47301d;
+  color:#ffbd7f;
+  margin-bottom:15px;
+}
+
+.community {
+  background:linear-gradient(120deg,#17243a,#111a2b);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:35px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.community h2 {
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.community p {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.countdown {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:25px;
+}
+
+.time-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  min-width:85px;
+  text-align:center;
+}
+
+.time-box strong {
+  display:block;
+  color:var(--orange);
+  font-size:25px;
+  margin-bottom:5px;
+}
+
+.time-box small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:30px 7%;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:650px) {
+  header { padding:0 5%; }
+  nav { gap:12px; }
+  nav a { display:none; }
+  .hero { min-height:400px; }
+  section.content { padding:45px 5%; }
+  .community { padding:25px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">ELITE HUB ★</div>
-<a href="https://discord.gg/yfyB7BNr3"><button>JOIN COMMUNITY</button></a>
+  <div class="logo">ELITE HUB ★</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#community">Community</a>
+    <a href="#comeback">Comeback</a>
+    <a href="/auth/discord">
+      <button class="primary">LOGIN</button>
+    </a>
+  </nav>
 </header>
-<section class="hero">
-<p>⚡ WHERE ELITE PLAYERS MEET ⚡</p>
-<h1>ELITE HUB</h1>
-<p>Gaming • Friends • Events • One Community</p>
-<a href="/auth/discord"><button>LOGIN WITH DISCORD</button></a>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="eyebrow">⚡ WHERE ELITE PLAYERS MEET ⚡</div>
+
+  <h1>ELITE <span>HUB</span></h1>
+
+  <p>
+    Gaming • Friends • Events
+    <br>
+    One Community, One Family.
+    Join the Elite and discover your next gaming adventure.
+  </p>
+
+  <div class="actions">
+    <a href="https://discord.gg/yfyB7BNr3">
+      <button class="primary">JOIN COMMUNITY</button>
+    </a>
+
+    <a href="/auth/discord">
+      <button class="secondary">LOGIN WITH DISCORD</button>
+    </a>
+  </div>
 </section>
-<section class="games">
-<div class="game"><h2>FiveM</h2><p>Roleplay servers and gaming.</p><a href="https://discord.gg/mb7">Join Server ↗</a></div>
-<div class="game"><h2>MTA ULG</h2><p>Meet the ULG community.</p><a href="https://discord.gg/ulg">Join Server ↗</a></div>
-<div class="game"><h2>ROB RUN</h2><p>Temporarily unavailable.</p><span>COMING BACK SOON</span></div>
-<div class="game"><h2>Roblox</h2><p>Play and meet new friends.</p></div>
-<div class="game"><h2>Minecraft</h2><p>Build, explore and create.</p></div>
-<div class="game"><h2>Other Games</h2><p>Fortnite • PUBG • Rocket League</p></div>
+
+<section class="content" id="games">
+  <h2 class="section-title">Explore Games</h2>
+  <p class="section-subtitle">
+    Choose your game and join the community.
+  </p>
+
+  <div class="games">
+
+    <article class="game">
+      <div class="game-icon">🏎️</div>
+      <h3>FiveM</h3>
+      <p>Roleplay servers, adventures and new friends.</p>
+      <a href="https://discord.gg/mb7">JOIN SERVER ↗</a>
+    </article>
+
+    <article class="game">
+      <div class="game-icon">🚘</div>
+      <h3>MTA ULG</h3>
+      <p>Discover the ULG gaming community.</p>
+      <a href="https://discord.gg/ulg">JOIN SERVER ↗</a>
+    </article>
+
+    <article class="game">
+      <div class="game-icon">🏃</div>
+      <h3>ROB RUN</h3>
+      <p>The game community is temporarily unavailable.</p>
+      <span class="status">TEMPORARILY OFFLINE</span>
+    </article>
+
+    <article class="game">
+      <div class="game-icon">🧱</div>
+      <h3>Minecraft</h3>
+      <p>Build, explore and create your own world.</p>
+      <a href="https://discord.gg/yfyB7BNr3">COMMUNITY ↗</a>
+    </article>
+
+    <article class="game">
+      <div class="game-icon">🎮</div>
+      <h3>Roblox</h3>
+      <p>Discover games and meet new players.</p>
+      <a href="https://discord.gg/yfyB7BNr3">COMMUNITY ↗</a>
+    </article>
+
+    <article class="game">
+      <div class="game-icon">⚡</div>
+      <h3>Other Games</h3>
+      <p>Fortnite • PUBG • Rocket League and more.</p>
+      <a href="https://discord.gg/yfyB7BNr3">COMMUNITY ↗</a>
+    </article>
+
+  </div>
 </section>
-<footer>© 2026 ELITE HUB — One Community, One Family.</footer>
+
+<section class="content" id="community">
+  <div class="community">
+    <div>
+      <h2>ELITE HUB ★</h2>
+      <p>
+        ⚡ Where Elite Players Meet
+        <br>
+        Gaming • Friends • Events
+        <br>
+        One Community, One Family.
+      </p>
+    </div>
+
+    <a href="https://discord.gg/yfyB7BNr3">
+      <button class="primary">JOIN DISCORD ↗</button>
+    </a>
+  </div>
+</section>
+
+<section class="content" id="comeback">
+  <h2 class="section-title">The Comeback</h2>
+  <p class="section-subtitle">
+    A new chapter is coming. Get ready!
+  </p>
+
+  <div class="countdown">
+    <div class="time-box">
+      <strong id="days">00</strong>
+      <small>DAYS</small>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <small>HOURS</small>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <small>MINUTES</small>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <small>SECONDS</small>
+    </div>
+  </div>
+
+  <p id="comeback-message" style="text-align:center;margin-top:20px;color:#ff963c">
+    THE COMEBACK IS COMING...
+  </p>
+</section>
+
+</main>
+
+<footer>
+  © 2026 ELITE HUB — ONE COMMUNITY, ONE FAMILY.
+</footer>
+
+<script>
+const targetDate = new Date("2027-01-22T00:00:00+02:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = targetDate - now;
+
+  if (difference <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    document.getElementById("comeback-message").textContent = "WE ARE BACK!";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(difference / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor((difference % 86400000) / 3600000);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((difference % 3600000) / 60000);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((difference % 60000) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
 </body>
 </html>
