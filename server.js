@@ -1,3 +1,4 @@
+
 const express = require("express");
 const session = require("express-session");
 const passport = require("passport");
@@ -5,17 +6,32 @@ const DiscordStrategy = require("passport-discord").Strategy;
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 app.use(session({
-  secret: process.env.SESSION_SECRET || "change-this-secret",
+  secret: process.env.SESSION_SECRET,
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
+  cookie: {
+    secure: true,
+    httpOnly: true,
+    sameSite: "lax"
+  }
 }));
 
 app.use(passport.initialize());
 app.use(passport.session());
 
-passport.serializeUser((user, done) => done(null, user));
-passport.deserializeUser((user, done) => done(null, user));
+// عرض ملفات الموقع من مجلد public
+app.use(express.static("public"));
+
+passport.serializeUser((user, done) => {
+  done(null, user);
+});
+
+passport.deserializeUser((user, done) => {
+  done(null, user);
+});
 
 passport.use(new DiscordStrategy({
   clientID: process.env.DISCORD_CLIENT_ID,
@@ -30,24 +46,39 @@ passport.use(new DiscordStrategy({
   });
 }));
 
-app.get("/", (req, res) => {
-  res.send("ELITE HUB is running!");
-});
-
-app.get("/auth/discord", passport.authenticate("discord"));
-
-app.get("/auth/discord/callback",
-  passport.authenticate("discord", { failureRedirect: "/" }),
-  (req, res) => res.redirect("/profile")
+// تسجيل الدخول بديسكورد
+app.get("/auth/discord",
+  passport.authenticate("discord")
 );
 
+// الرجوع بعد تسجيل الدخول
+app.get("/auth/discord/callback",
+  passport.authenticate("discord", {
+    failureRedirect: "/"
+  }),
+  (req, res) => {
+    res.redirect("/profile");
+  }
+);
+
+// صفحة العضو
 app.get("/profile", (req, res) => {
-  if (!req.isAuthenticated()) return res.redirect("/auth/discord");
+  if (!req.isAuthenticated()) {
+    return res.redirect("/auth/discord");
+  }
+
   res.json(req.user);
 });
 
+// تسجيل الخروج
 app.get("/logout", (req, res) => {
-  req.logout(() => res.redirect("/"));
+  req.logout(() => {
+    res.redirect("/");
+  });
 });
 
-app.listen(process.env.PORT || 3000);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`ELITE HUB running on port ${PORT}`);
+});
