@@ -516,7 +516,8 @@ main{padding:28px clamp(15px,4vw,48px);max-width:1450px;width:100%;margin:auto}
 
 <script>
 const DISCORD_CLIENT_ID = '1586855196313780407';
-const DISCORD_REDIRECT_URI = window.location.origin + window.location.pathname;
+// يطابق رابط الاستضافة تلقائياً (مثلاً https://elite-hub.pages.dev/ أو https://elite.example.workers.dev/)
+const DISCORD_REDIRECT_URI = window.location.origin + '/';
 const DISCORD_AUTH_ENDPOINT = '/api/discord/auth';
 
 const buttons = [...document.querySelectorAll('.nav button')];
@@ -693,7 +694,7 @@ async function handleOAuthCallback(){
       showToast('تم تسجيل الدخول بـ Discord بنجاح!');
       return;
     }catch{
-      showToast('تعذر إتمام الدخول؛ تأكد من ضبط /api/discord/auth و DISCORD_CLIENT_SECRET على الاستضافة.');
+      showToast('تعذر إتمام الدخول؛ تأكد من وجود /api/discord/auth و DISCORD_CLIENT_SECRET على الاستضافة.');
     }
   }
   const cached = localStorage.getItem('elite_dc_user');
